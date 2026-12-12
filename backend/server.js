@@ -2,6 +2,7 @@ const dotenv = require("dotenv");
 dotenv.config();
 const express = require("express");
 const cors = require("cors");
+const mongoose = require("mongoose");
 const connectDB = require("./config/db");
 const authRoutes = require("./routers/authRoutes");
 const diaryRoutes = require("./routers/diaryRoutes");
@@ -37,7 +38,6 @@ const corsOptions = {
 
 app.use(cors(corsOptions));
 app.use(express.json());
-// server not working i guess
 // --- Connect Database ---
 connectDB();
 
@@ -51,7 +51,8 @@ app.use("/api/story", storyRoutes);
 
 // --- Health Check ---
 app.get("/", (req, res) => {
-  res.status(200).json({ message: "✅ Server is running fine" });
+  const dbConnected = mongoose.connection.readyState === 1;
+  res.status(200).json({ message: "✅ Server is running fine", database: dbConnected ? "connected" : "disconnected" });
 });
 
 // --- Global Error Handler (optional but recommended) ---
@@ -65,4 +66,4 @@ app.use((err, req, res, next) => {
 
 // --- Start Server ---
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
+app.listen(PORT, "0.0.0.0", () => console.log(`🚀 Server running on port ${PORT}`));
