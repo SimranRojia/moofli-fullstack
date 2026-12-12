@@ -27,7 +27,7 @@ const moodMap = {
   // Positive (1)
   "happy": 1, "good": 1, "content": 1, "pleased": 1, "positive": 1, "great": 1,
   // Neutral (0)
-  "neutral": 0, "okay": 0, "calm": 0, "normal": 0, "fine": 0,
+  "neutral": 0, "okay": 0, "calm": 0, "relaxed": 0, "normal": 0, "fine": 0,
   // Negative (-1)
   "sad": -1, "unhappy": -1, "down": -1, "anxious": -1, "worried": -1, "bad": -1,
   // Very Negative (-2)

@@ -10,9 +10,12 @@ const {
   getDiaryStats,
   getDiaryParagraph,
 } = require("../controllers/diaryController");
+const { detectMoodHandler } = require("../controllers/moodController");
 const upload = require('../middleware/upload'); 
 
 // Base path: /api/diary
+
+router.post("/mood", detectMoodHandler);
 
 router.get("/calendar", getCalendarData); 
 router.get("/stats", getDiaryStats);

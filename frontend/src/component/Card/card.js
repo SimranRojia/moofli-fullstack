@@ -28,6 +28,7 @@ const moodIcons = {
   amazing: '🤩',
   wonderful: '🤩',
   calm: '😌',
+  relaxed: '😌',
 };
 
 const CardButton = ({ title, date, mood, isLoading }) => {
